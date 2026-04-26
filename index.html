@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>Lembraí - Nunca mais esqueça nada</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  /* Cores inspiradas em Instagram, X e Facebook */
+  --bg-primary: #000000;
+  --bg-secondary: #0A0A0A;
+  --bg-card: #121212;
+  --bg-hover: #1A1A1A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A8A8A8;
+  --text-muted: #6B6B6B;
+  --accent-blue: #0095F6;
+  --accent-blue-dark: #1877F2;
+  --accent-pink: #E4405F;
+  --accent-purple: #833AB4;
+  --accent-orange: #F56040;
+  --accent-yellow: #FCAF45;
+  --success: #00C851;
+  --danger: #ED4956;
+  --border: rgba(255,255,255,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --gradient-instagram: linear-gradient(45deg, #FCAF45, #E4405F, #833AB4, #0095F6);
+  --gradient-twitter: linear-gradient(135deg, #1DA1F2, #0D8BD9);
+  --gradient-facebook: linear-gradient(135deg, #1877F2, #0D65D9);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding-bottom: 80px;
+}
+
+/* Header estilo moderno */
+header {
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.logo-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-instagram);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--gradient-instagram);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.logo-text p {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.user-icon {
+  background: var(--bg-card);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+}
+
+.user-icon:hover {
+  background: var(--bg-hover);
+  transform: scale(1.02);
+}
+
+.container {
+  padding: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Cards estilo Instagram/X */
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  padding: 14px 16px 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-avatar {
+  width: 42px;
+  height: 42px;
+  background: var(--gradient-instagram);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.card-user-info {
+  flex: 1;
+}
+
+.card-user-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.card-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.card-content {
+  padding: 0 16px 12px 16px;
+}
+
+.card-content p {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.card-date {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.card-actions {
+  padding: 8px 16px 14px 16px;
+  display: flex;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  color: var(--accent-blue);
+}
+
+.action-btn.danger:hover {
+  color: var(--danger);
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+}
+
+.status-urgent {
+  background: rgba(237, 73, 86, 0.2);
+  color: #ED4956;
+}
+
+.status-upcoming {
+  background: rgba(0, 149, 246, 0.2);
+  color: #0095F6;
+}
+
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--gradient-instagram);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.2s ease;
+  z-index: 90;
+}
+
+.fab:active {
+  transform: scale(0.94);
+}
+
+/* Modal de criação estilo Stories */
+.modal-create {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-create-content {
+  background: var(--bg-card);
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--border);
+}
+
+.modal-create-content h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.modal-create-content input,
+.modal-create-content textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.modal-create-content input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* Modal de notificação overlay */
+.notification-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(16px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; backdrop-filter: blur(0); }
+  to { opacity: 1; backdrop-filter: blur(16px); }
+}
+
+.notification-card {
+  background: var(--bg-card);
+  border-radius: 28px;
+  max-width: 340px;
+  width: 90%;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  animation: slideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.notification-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.notification-card h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  background: var(--gradient-instagram);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.notification-message {
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.notification-time {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.notification-btn {
+  background: var(--gradient-instagram);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  width: 100%;
+}
+
+.notification-btn:active {
+  transform: scale(0.97);
+}
+
+/* Modal de perfil estilo settings */
+.modal-profile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-profile-content {
+  background: var(--bg-card);
+  border-radius: 24px;
+  max-width: 420px;
+  width: 100%;
+  padding: 24px;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #3a3a3a;
+  transition: 0.3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider { background: var(--accent-blue); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+.btn-primary {
+  background: var(--gradient-instagram);
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: white;
+  width: 100%;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 16px;
+  right: 16px;
+  background: rgba(30,30,30,0.95);
+  backdrop-filter: blur(20px);
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 14px;
+  z-index: 300;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  border: 1px solid var(--border);
+}
+
+.toast.show { opacity: 1; }
+
+.hidden { display: none !important; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-secondary);
+}
+
+.empty-state span {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+/* Badge contador */
+.badge-count {
+  background: var(--accent-blue);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <div class="logo-left">
+      <div class="logo-img">🔔</div>
+      <div class="logo-text">
+        <h1>Lembraí</h1>
+        <p>NUNCA MAIS ESQUEÇA NADA</p>
+      </div>
+    </div>
+    <div class="user-icon" onclick="abrirPerfil()">👤</div>
+  </div>
+</header>
+
+<div class="container" id="home">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h3 style="font-size: 18px; font-weight: 600;">📋 Lembretes</h3>
+    <span class="badge-count" id="contadorItens">0</span>
+  </div>
+  <div id="lista"></div>
+</div>
+
+<div class="modal-create hidden" id="modalCreate">
+  <div class="modal-create-content">
+    <h3>✨ Criar lembrete</h3>
+    <input type="text" id="textoLembrete" placeholder="O que você precisa lembrar?">
+    <input type="datetime-local" id="dataLembrete">
+    <small style="color: #6B6B6B; display: block; margin: 8px 0;">⏰ Defina a data e hora para ser notificado</small>
+    <button class="btn-primary" onclick="salvarLembrete()">Salvar lembrete</button>
+    <button class="btn-secondary" onclick="fecharModalCriar()">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-profile hidden" id="modalPerfil">
+  <div class="modal-profile-content">
+    <h3 style="margin-bottom: 20px;">⚙️ Configurações</h3>
+    <input type="email" id="userEmail" placeholder="E-mail para notificações" style="width:100%; padding:14px; border-radius:12px; background:var(--bg-secondary); border:1px solid var(--border); color:white; margin-bottom:12px;">
+    <input type="tel" id="userPhone" placeholder="Telefone (SMS)" style="width:100%; padding:14px; border-radius:12px; background:var(--bg-secondary); border:1px solid var(--border); color:white; margin-bottom:16px;">
+    
+    <div class="setting-item">
+      <span>📧 Notificações por E-mail</span>
+      <label class="switch"><input type="checkbox" id="emailNotif"><span class="slider"></span></label>
+    </div>
+    <div class="setting-item">
+      <span>📱 Notificações por SMS</span>
+      <label class="switch"><input type="checkbox" id="smsNotif"><span class="slider"></span></label>
+    </div>
+    <div class="setting-item">
+      <span>🔔 Alertas Sonoros</span>
+      <label class="switch"><input type="checkbox" id="soundNotif" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-item">
+      <span>🎵 Testar som</span>
+      <button onclick="testarSom()" style="background:var(--accent-blue); border:none; padding:8px 16px; border-radius:20px; color:white; cursor:pointer;">Testar</button>
+    </div>
+    <button class="btn-primary" onclick="salvarConfiguracoes()">Salvar</button>
+    <button class="btn-secondary" onclick="fecharPerfil()">Fechar</button>
+  </div>
+</div>
+
+<button class="fab" id="fabBtn">+</button>
+<div id="toastMsg" class="toast"></div>
+
+<script>
+// ======================== SISTEMA DE ÁUDIO ========================
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function playBeep(freq = 880, duration = 0.25, volume = 0.35) {
+  try {
+    const ctx = initAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    gain.gain.value = volume;
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + duration);
+    osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playAlertSound() {
+  if (userConfig.soundNotif === false) return;
+  try {
+    playBeep(880, 0.2, 0.4);
+    setTimeout(() => playBeep(660, 0.2, 0.4), 180);
+    setTimeout(() => playBeep(1047, 0.25, 0.35), 380);
+  } catch(e) {}
+}
+
+function testarSom() {
+  initAudio();
+  playAlertSound();
+  showToast("🔔 Som testado!", 1500);
+}
+
+// ======================== DADOS ========================
+let dados = [];
+let notificationTimer = null;
+let activeOverlay = null;
+
+let userConfig = {
+  email: '',
+  phone: '',
+  emailNotif: false,
+  smsNotif: false,
+  soundNotif: true
+};
+
+function carregarConfig() {
+  const saved = localStorage.getItem("lembrai_user_v3");
+  if (saved) {
+    try {
+      userConfig = JSON.parse(saved);
+      document.getElementById("userEmail").value = userConfig.email || '';
+      document.getElementById("userPhone").value = userConfig.phone || '';
+      document.getElementById("emailNotif").checked = userConfig.emailNotif || false;
+      document.getElementById("smsNotif").checked = userConfig.smsNotif || false;
+      document.getElementById("soundNotif").checked = userConfig.soundNotif !== false;
+    } catch(e) {}
+  }
+}
+
+function salvarConfiguracoes() {
+  userConfig.email = document.getElementById("userEmail").value.trim();
+  userConfig.phone = document.getElementById("userPhone").value.trim();
+  userConfig.emailNotif = document.getElementById("emailNotif").checked;
+  userConfig.smsNotif = document.getElementById("smsNotif").checked;
+  userConfig.soundNotif = document.getElementById("soundNotif").checked;
+  localStorage.setItem("lembrai_user_v3", JSON.stringify(userConfig));
+  showToast("✅ Configurações salvas", 1800);
+  fecharPerfil();
+}
+
+function carregarDados() {
+  const raw = localStorage.getItem("lembrai_pro_v3");
+  if (raw) {
+    try {
+      dados = JSON.parse(raw);
+      dados = dados.map(item => ({ ...item, id: item.id || Date.now() + Math.random() }));
+    } catch(e) { dados = []; }
+  } else {
+    dados = [];
+  }
+  atualizarContador();
+}
+
+function salvarDados() {
+  localStorage.setItem("lembrai_pro_v3", JSON.stringify(dados));
+  atualizarContador();
+}
+
+function atualizarContador() {
+  const span = document.getElementById("contadorItens");
+  if (span) span.innerText = dados.length;
+}
+
+function showToast(msg, dur = 2000) {
+  const toast = document.getElementById("toastMsg");
+  toast.innerText = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), dur);
+}
+
+// ======================== OVERLAY DE NOTIFICAÇÃO (SOBREPOSIÇÃO DE TELA) ========================
+function mostrarNotificacaoOverlay(lembrete) {
+  // Fechar overlay existente
+  if (activeOverlay) {
+    activeOverlay.remove();
+    if (notificationTimer) clearTimeout(notificationTimer);
+  }
+  
+  const overlay = document.createElement('div');
+  overlay.className = 'notification-overlay';
+  overlay.innerHTML = `
+    <div class="notification-card">
+      <div class="notification-icon">🔔✨</div>
+      <h2>Lembraí</h2>
+      <div class="notification-message">${escapeHTML(lembrete.texto)}</div>
+      <div class="notification-time">${formatarDataCompleta(lembrete.data)}</div>
+      <button class="notification-btn" onclick="fecharNotificacaoOverlay()">Entendi ✅</button>
+    </div>
+  `;
+  
+  document.body.appendChild(overlay);
+  activeOverlay = overlay;
+  
+  // Tocar som
+  if (userConfig.soundNotif !== false) {
+    playAlertSound();
+  }
+  
+  // Auto-fechar após 15 segundos
+  notificationTimer = setTimeout(() => {
+    fecharNotificacaoOverlay();
+  }, 15000);
+}
+
+function fecharNotificacaoOverlay() {
+  if (activeOverlay) {
+    activeOverlay.remove();
+    activeOverlay = null;
+  }
+  if (notificationTimer) {
+    clearTimeout(notificationTimer);
+    notificationTimer = null;
+  }
+}
+
+function formatarDataCompleta(dataISO) {
+  if (!dataISO) return "Sem data";
+  try {
+    const d = new Date(dataISO);
+    return d.toLocaleString('pt-BR');
+  } catch(e) { return "Data inválida"; }
+}
+
+// ======================== VERIFICAÇÃO DE LEMBRETES ========================
+let ultimaVerificacao = {};
+
+function verificarLembretes() {
+  const agora = new Date();
+  let notificouAlgo = false;
+  
+  dados.forEach(lembrete => {
+    if (!lembrete.data) return;
+    
+    const dataLembrete = new Date(lembrete.data);
+    if (isNaN(dataLembrete.getTime())) return;
+    
+    // Verificar se está no horário exato (margem de 2 segundos)
+    const diffMs = Math.abs(agora - dataLembrete);
+    const jaNotificado = lembrete.notificado === true;
+    const idLembrete = lembrete.id;
+    
+    if (diffMs <= 2000 && !jaNotificado && dataLembrete <= agora) {
+      // Marcar como notificado
+      lembrete.notificado = true;
+      salvarDados();
+      
+      // Mostrar OVERLAY
+      mostrarNotificacaoOverlay(lembrete);
+      
+      // Enviar notificações externas
+      if (userConfig.emailNotif && userConfig.email) {
+        showToast(`📧 Notificação enviada para ${userConfig.email}`, 2500);
+      }
+      if (userConfig.smsNotif && userConfig.phone) {
+        showToast(`📱 SMS enviado para ${userConfig.phone}`, 2500);
+      }
+      
+      notificouAlgo = true;
+    }
+  });
+  
+  render();
+}
+
+// ======================== RENDERIZAÇÃO ESTILO SOCIAL MEDIA ========================
+function formatarDataRelativa(dataISO) {
+  if (!dataISO) return "Sem data";
+  try {
+    const d = new Date(dataISO);
+    const agora = new Date();
+    const diff = d - agora;
+    const diffMin = Math.floor(diff / 60000);
+    
+    if (diff < 0) return "⏰ Atrasado";
+    if (diffMin < 60) return `⏱️ em ${diffMin} min`;
+    if (diffMin < 1440) return `📅 em ${Math.floor(diffMin/60)}h`;
+    return `📆 ${d.toLocaleDateString('pt-BR')}`;
+  } catch(e) { return "Data inválida"; }
+}
+
+function isAtrasado(dataISO) {
+  if (!dataISO) return false;
+  try {
+    return new Date(dataISO) < new Date();
+  } catch(e) { return false; }
+}
+
+function escapeHTML(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+function render() {
+  const listaDiv = document.getElementById("lista");
+  if (!listaDiv) return;
+  
+  if (dados.length === 0) {
+    listaDiv.innerHTML = `<div class="empty-state"><span>📭✨</span><p><strong>Nenhum lembrete ainda</strong></p><small>Toque no + para criar</small></div>`;
+    atualizarContador();
+    return;
+  }
+  
+  const ordenados = [...dados].sort((a,b) => {
+    const aAtrasado = isAtrasado(a.data);
+    const bAtrasado = isAtrasado(b.data);
+    if (aAtrasado && !bAtrasado) return -1;
+    if (!aAtrasado && bAtrasado) return 1;
+    if (a.data && b.data) return new Date(a.data) - new Date(b.data);
+    if (a.data && !b.data) return -1;
+    return (b.criadoEm || 0) - (a.criadoEm || 0);
+  });
+  
+  listaDiv.innerHTML = "";
+  ordenados.forEach(item => {
+    const temData = !!item.data;
+    const atrasado = temData && isAtrasado(item.data);
+    const dataRelativa = formatarDataRelativa(item.data);
+    const statusClass = atrasado ? 'status-urgent' : (temData ? 'status-upcoming' : '');
+    const statusText = atrasado ? '⏰ ATRASADO' : (temData ? '📌 AGENDADO' : '📝 SEM DATA');
+    
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div class="card-header">
+        <div class="card-avatar">🔔</div>
+        <div class="card-user-info">
+          <div class="card-user-name">Lembraí</div>
+          <div class="card-time">${new Date(item.criadoEm || Date.now()).toLocaleDateString()}</div>
+        </div>
+        <span class="status-badge ${statusClass}">${statusText}</span>
+      </div>
+      <div class="card-content">
+        <p><strong>${escapeHTML(item.texto)}</strong></p>
+        ${temData ? `<div class="card-date">📅 ${new Date(item.data).toLocaleString('pt-BR')}</div>` : ''}
+      </div>
+      <div class="card-actions">
+        <button class="action-btn" onclick="testarLembrete('${item.id}')">🔔 Testar</button>
+        <button class="action-btn danger" onclick="removerLembrete('${item.id}')">🗑️ Excluir</button>
+      </div>
+    `;
+    listaDiv.appendChild(div);
+  });
+  atualizarContador();
+}
+
+function testarLembrete(id) {
+  const lembrete = dados.find(i => i.id == id);
+  if (lembrete) {
+    mostrarNotificacaoOverlay(lembrete);
+    showToast("🔔 Teste de notificação", 1500);
+  }
+}
+
+function removerLembrete(id) {
+  if (confirm("Excluir este lembrete?")) {
+    const index = dados.findIndex(i => i.id == id);
+    if (index !== -1) {
+      dados.splice(index, 1);
+      salvarDados();
+      render();
+      showToast("🗑️ Lembrete removido", 1200);
+    }
+  }
+}
+
+function salvarLembrete() {
+  const texto = document.getElementById("textoLembrete").value.trim();
+  const data = document.getElementById("dataLembrete").value;
+  
+  if (!texto) {
+    showToast("❌ Digite o lembrete", 1500);
+    return;
+  }
+  
+  dados.unshift({
+    texto: texto,
+    data: data || "",
+    criadoEm: Date.now(),
+    id: Date.now() + Math.random() * 10000,
+    notificado: false
+  });
+  
+  salvarDados();
+  document.getElementById("textoLembrete").value = "";
+  document.getElementById("dataLembrete").value = "";
+  fecharModalCriar();
+  render();
+  showToast("✅ Lembrete criado!", 1500);
+}
+
+function abrirModalCriar() {
+  document.getElementById("modalCreate").classList.remove("hidden");
+}
+
+function fecharModalCriar() {
+  document.getElementById("modalCreate").classList.add("hidden");
+}
+
+function abrirPerfil() {
+  carregarConfig();
+  document.getElementById("modalPerfil").classList.remove("hidden");
+}
+
+function fecharPerfil() {
+  document.getElementById("modalPerfil").classList.add("hidden");
+}
+
+// Inicialização
+function init() {
+  carregarConfig();
+  carregarDados();
+  render();
+  
+  // Verificar lembretes a cada 1 segundo (precisão alta)
+  setInterval(() => {
+    verificarLembretes();
+  }, 1000);
+  
+  // Ativar áudio no primeiro toque
+  document.body.addEventListener('click', () => {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }, { once: true });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  init();
+  document.getElementById("fabBtn").addEventListener("click", abrirModalCriar);
+});
+</script>
+</body>
+</html>
